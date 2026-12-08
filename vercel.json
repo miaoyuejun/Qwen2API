@@ -1,0 +1,7 @@
+{
+  "installCommand": "bun install --frozen-lockfile && bun install --cwd public --frozen-lockfile && bun run build:frontend",
+  "buildCommand": null,
+  "outputDirectory": null,
+  "devCommand": null,
+  "framework": "express"
+}

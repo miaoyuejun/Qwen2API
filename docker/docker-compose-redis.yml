@@ -1,0 +1,57 @@
+services:
+  qwen2api:
+    container_name: qwen2api
+    image: rfym21/qwen2api:latest
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      # 如果需要修改Docker暴露端口，请修改ports中的参数
+      # 示例(8080:3000) 则访问 http://localhost:8080
+      # To change the exposed port, modify the ports mapping above
+      # Example: (8080:3000) → http://localhost:8080
+      - SERVICE_PORT=3000
+      # API 密钥 (非必填)
+      # 如果需要使用多账户或使用内置账户，请填写
+      # API key (optional). Required for multi-account or built-in account usage
+      - API_KEY=sk-123456
+      # 监听地址(非必填)
+      # Listen address (optional)
+      - LISTEN_ADDRESS=
+      # 搜索信息展示模式
+      # table: 使用折叠块和表格展示
+      # text: 使用纯文本
+      # Search info display mode (table: collapsible tables / text: plain text)
+      - SEARCH_INFO_MODE=table
+      # 是否输出思考过程
+      # Whether to output the thinking process
+      - OUTPUT_THINK=true
+      # 简化模型映射 (true: 只返回基础模型, false: 返回完整模型列表)
+      # Simplified model mapping (true: base models only, false: full list)
+      - SIMPLE_MODEL_MAP=false
+      # 入站模型名映射 (alias=qwen-id,...,*=fallback)，详见 .env.example
+      # Incoming model name mapping (alias=qwen-id,...,*=fallback), see .env.example
+      # - MODEL_MAP=*=qwen3.8-max-thinking
+      # redis 连接地址(必填)
+      # Redis URL (required; use rediss:// for TLS)
+      - REDIS_URL=redis://redis:6379
+      # 数据保存模式
+      # Data save mode
+      - DATA_SAVE_MODE=redis
+      # 图片缓存
+      # Image cache mode (default: memory / file: disk)
+      - CACHE_MODE=default
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis_qwen2api
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
